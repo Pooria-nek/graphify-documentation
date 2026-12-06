@@ -1,0 +1,10 @@
+---
+description: Keep project documentation accurate and synchronized.
+alwaysApply: true
+---
+
+- Update documentation when behavior, configuration, or public interfaces change.
+- Keep examples consistent with the actual implementation.
+- Document non-obvious constraints and design decisions.
+- Do not describe unimplemented functionality as available.
+- Keep setup and build instructions reproducible.

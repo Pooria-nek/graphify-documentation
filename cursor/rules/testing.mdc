@@ -1,0 +1,12 @@
+---
+description: Verify behavior with appropriate tests and build checks.
+alwaysApply: true
+---
+
+- Identify relevant tests before changing behavior.
+- Add tests for new functionality.
+- Add regression tests for bug fixes when practical.
+- Run relevant tests and builds after modifications.
+- Report exactly which checks were run and their outcomes.
+- Never claim a test or build passed if it was not executed.
+- Clearly identify checks that could not be run.

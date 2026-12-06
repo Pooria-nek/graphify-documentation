@@ -1,0 +1,13 @@
+---
+description: Preserve the project's architecture and established design.
+alwaysApply: true
+---
+
+- Understand the existing architecture before introducing new components.
+- Prefer extending existing abstractions over duplicating functionality.
+- Maintain separation of concerns and clear module boundaries.
+- Avoid circular dependencies and unnecessary coupling.
+- Preserve public interfaces unless the task explicitly requires a breaking change.
+- Prefer the smallest change that correctly solves the task.
+- Avoid unrelated refactoring.
+- Explain significant architectural trade-offs.

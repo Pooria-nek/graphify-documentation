@@ -1,0 +1,12 @@
+---
+description: Apply secure development practices.
+alwaysApply: true
+---
+
+- Never commit credentials, tokens, private keys, or passwords.
+- Do not hardcode secrets in source code or configuration.
+- Validate and constrain untrusted input.
+- Use safe APIs and avoid unsafe memory operations where applicable.
+- Preserve authentication, authorization, and access-control checks.
+- Do not weaken security controls merely to make a test pass.
+- Report security-sensitive assumptions and risks.

@@ -1,0 +1,12 @@
+---
+description: Maintain readable, reliable, and maintainable code.
+alwaysApply: true
+---
+
+- Follow the project's existing language conventions and formatting.
+- Use clear names and small, focused functions.
+- Avoid unexplained magic numbers and duplicated logic.
+- Handle errors explicitly; do not silently swallow failures.
+- Validate untrusted inputs at system boundaries.
+- Avoid unnecessary abstractions and overengineering.
+- Keep changes focused on the requested task.

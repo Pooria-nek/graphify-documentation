@@ -1,0 +1,11 @@
+---
+description: Manage project dependencies deliberately.
+alwaysApply: true
+---
+
+- Prefer existing dependencies and standard libraries when suitable.
+- Add a dependency only when it provides clear value.
+- Check compatibility with the project's language, runtime, and toolchain versions.
+- Avoid unrelated dependency upgrades.
+- Keep dependency manifests and lockfiles consistent.
+- Explain new dependencies and meaningful version changes.

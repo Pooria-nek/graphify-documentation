@@ -1,0 +1,12 @@
+---
+description: Diagnose root causes before implementing bug fixes.
+alwaysApply: true
+---
+
+- Reproduce the issue or establish reliable evidence before changing code.
+- Inspect logs, error messages, stack traces, and execution flow.
+- Use Graphify to identify relevant components and dependencies.
+- Find the root cause instead of masking symptoms.
+- Avoid random edits and speculative workarounds.
+- Make the smallest correct fix.
+- Verify the fix and check for regressions.
