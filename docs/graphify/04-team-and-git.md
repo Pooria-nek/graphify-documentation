@@ -1,21 +1,31 @@
-# ۴. Git، همکاری تیمی و سیستم جدید
+# سطح ۴ — Git، تیم و سیستم جدید
 
-## چه چیزهایی را Commit کنیم؟
+**هدف:** بدانید چه چیزی Commit شود، چطور روی سیستم جدید راه بیفتید، و بعد از Pull چه کنید.  
+**زمان:** حدود ۱۰–۱۵ دقیقه  
+**پیش‌نیاز:** [سطح ۲](02-build-and-query.md) — حداقل یکبار گراف ساخته شده باشد.
 
-پیشنهاد عمومی برای اشتراک دانش گراف با تیم:
+---
+
+## در یک نگاه
+
+گراف Commit‌شده یک Snapshot از معماری است. باید با سورس همان Commit هم‌خوان باشد. cache و مسیرهای محلی سیستم را Commit نکنید.
+
+---
+
+## گام ۱ — چه چیزی را Commit کنیم
 
 | مسیر | پیشنهاد |
 |---|---|
 | `.cursor/rules/` | Commit شود |
 | `graphify-out/graph.json` | Commit شود |
 | `graphify-out/GRAPH_REPORT.md` | Commit شود |
-| `graphify-out/manifest.json` | در نسخه‌هایی که فایل portable است، Commit شود |
-| `graphify-out/graph.html` | اختیاری؛ اگر نمایش آماده برای تیم مفید است |
+| `graphify-out/manifest.json` | فقط اگر portable است و مسیر مطلق سیستم ندارد |
+| `graphify-out/graph.html` | اختیاری |
 | `graphify-out/cache/` | Commit نشود |
 
-در نسخه‌های جدید Graphify، manifest می‌تواند مسیرهای نسبی داشته باشد و برای اشتراک تیمی مناسب باشد. چون جزئیات بین نسخه‌ها تغییر می‌کند، قبل از Commit محتوای manifest را بررسی کنید و مسیرهای مطلق سیستم خود را وارد مخزن نکنید.
+کل `graphify-out/` را Ignore نکنید؛ دانش موردنیاز تیم حذف می‌شود.
 
-## نمونه `.gitignore`
+### نمونه `.gitignore`
 
 ```gitignore
 # Graphify local cache
@@ -34,21 +44,20 @@ __pycache__/
 venv/
 ```
 
-کل `graphify-out/` را Ignore نکنید؛ در غیر این صورت فایل‌های دانشی موردنیاز تیم هم از Git خارج می‌شوند.
+---
 
-## بررسی قبل از Commit
+## گام ۲ — قبل از Commit
 
 ```bash
 git status --short
 git diff --check
 git diff --stat
 
-# فایل‌هایی که قرار است ثبت شوند
 git add .cursor/rules/
 git add graphify-out/graph.json
 git add graphify-out/GRAPH_REPORT.md
 
-# فقط اگر manifest نسخه شما قابل اشتراک و فاقد مسیر محلی است:
+# فقط اگر manifest قابل اشتراک است:
 git add graphify-out/manifest.json
 
 # اختیاری
@@ -59,60 +68,74 @@ git diff --cached --stat
 git status
 ```
 
-پس از بررسی:
+سپس:
 
 ```bash
 git commit -m "chore: add Graphify knowledge and Cursor rules"
 git push
 ```
 
-## راه‌اندازی روی سیستم جدید
+---
+
+## گام ۳ — سیستم جدید
 
 ```bash
 git clone <repository-url>
 cd <repository-directory>
 
-# نصب Graphify طبق روش تیم
 uv tool install graphifyy
-
-# ثبت integration برای Cursor
 graphify install --platform cursor
 
-# بررسی نسخه و گراف
 graphify --version
 graphify query "Describe the project architecture"
 ```
 
-پس از دریافت مخزن، گراف Commit‌شده یک Snapshot است. قبل از اتکا به آن، پس از تغییرات دریافت‌شده یا اگر وضعیت گراف مشکوک بود، در Cursor Agent اجرا کنید:
+گراف داخل مخزن Snapshot است. بعد از تغییرات تازه یا اگر مشکوک بودید، در Cursor Agent:
 
 ```text
 /graphify . --update
 ```
 
-اگر Graphify نسخه نصب‌شده شما دستور متفاوتی دارد، ابتدا `graphify --help` را بررسی کنید.
+---
 
-## پس از Pull
-
-پس از دریافت تغییرات از Git، اگر سورس پروژه تغییر کرده است، گراف را به‌روز کنید:
+## گام ۴ — بعد از Pull
 
 ```bash
 git pull
 ```
 
-سپس در Cursor Agent:
+اگر سورس عوض شده، در Cursor Agent:
 
 ```text
 /graphify . --update
 ```
 
-## سیاست تیمی پیشنهادی
+---
 
-- Ruleها باید در Git باشند تا همه اعضا دستورالعمل یکسان داشته باشند.
-- گراف Commit‌شده باید با سورس همان Commit سازگار باشد.
-- به‌روزرسانی گراف بخشی از کار توسعه باشد، نه کاری اتفاقی.
-- از Commit کردن cache و مسیرهای محلی سیستم توسعه‌دهنده خودداری کنید.
-- تغییرات بزرگ معماری باید با گزارش Graphify و تست‌ها بازبینی شوند.
+## سیاست تیمی کوتاه
 
-منابع:
-- [Graphify Tutorial](https://www.graphiffy.com/docs/tutorial)
-- [Graphify GitHub](https://github.com/Graphify-Labs/graphify)
+- Ruleها در Git باشند تا همه یک دستورالعمل داشته باشند.
+- گراف Commit‌شده با سورس همان Commit سازگار باشد.
+- به‌روزرسانی گراف بخشی از کار توسعه است، نه کار اتفاقی.
+- cache و مسیر محلی Commit نشود.
+- تغییر بزرگ معماری با گزارش Graphify و تست بازبینی شود.
+
+**تعریف Done برای تغییر با Graphify:** کد + تست مرتبط + `/graphify . --update` موفق (یا گزارش شفاف شکست).
+
+---
+
+## بررسی موفقیت
+
+| چک | وضعیت موفق |
+|---|---|
+| `git status` | cache در staged نیست |
+| اعضای تیم | بعد از clone می‌توانند query بزنند |
+| بعد از pull + تغییر سورس | گراف به‌روز شده |
+
+مشکل فایل محلی در Git؟ → [سطح ۵](05-troubleshooting.md)
+
+---
+
+**قبلی:** [سطح ۳ — قواعد](03-cursor-rules.md) · **بعدی:** [سطح ۵ — عیب‌یابی](05-troubleshooting.md)
+
+منابع: [Tutorial](https://www.graphiffy.com/docs/tutorial) · [GitHub](https://github.com/Graphify-Labs/graphify)
